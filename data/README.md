@@ -1,0 +1,38 @@
+# Data
+
+No data are distributed with this repository. Every experiment reads canonical files from `data/raw/<market>/`
+and checks them against `data/checksums.json` (the frozen vintage used for the book and papers, built on 12 Dec 2026).
+With a different vintage the checksums will not match; set `RELFIN_SKIP_CHECKSUMS=1` and results will differ slightly.
+
+## Canonical format
+
+- Curves: CSV, first column `date` (ISO), one column per tenor in years; percent (BR, US, UK) or basis points (CA, CL, CO), as in the table.
+- Policy rates: CSV `date,rate` with one row per change (percent).
+- Surveys: as described per file.
+
+## Sources and licences (checked 12 Dec 2026; check again before use)
+
+| File | Source | Licence / redistribution |
+|---|---|---|
+| `br/di_zero_daily.csv` (percent; 1m–10y) | B3: PRE curve (2003–2017) and DI1 futures settlement prices (2018–2026), interpolated to fixed tenors by the user | B3 market data: redistribution requires a B3 distribution licence. Obtain it yourself under B3's terms. |
+| `br/selic_target_changes.csv` | Banco Central do Brasil (Copom decisions / SGS) | BCB open-data portal; no explicit licence found on the FAQ page. Download it yourself. |
+| `br/focus_selic_medians_2018_2026.json` | BCB Focus survey (Olinda API): Selic medians by Copom meeting and year-end | as above |
+| `br/focus_expected_avg_cdi_2003_2017.csv` | Derived from BCB Focus year-end Selic medians: expected average CDI by tenor (bp) | derived; as above |
+| `br/copom_meetings.csv` | BCB | as above |
+| `us/ust_cmt_daily.csv` (percent; 3m–30y) | Federal Reserve H.15 / U.S. Treasury constant-maturity yields | U.S. government data. If downloaded through FRED, FRED's terms forbid passing on stored copies: download from the source. |
+| `us/fed_target_changes.csv` | Federal Reserve (target / target-range midpoint) | as above |
+| `us/spf_tbill3_median.csv` | Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters (TBILL median) | "All rights reserved" on the site; download it yourself. |
+| `uk/boe_glc_nominal_spot_daily.csv` (percent) | Bank of England nominal government liability curve | Bank of England Database: UK Open Government Licence (attribution). |
+| `uk/bank_rate_changes.csv` | Bank of England | OGL |
+| `uk/boe_market_participants_survey.txt` | Bank of England Market Participants Survey (median Bank Rate path) | website content; non-commercial reuse generally permitted; download it yourself |
+| `ca/boc_zero_weekly.csv` (bp) | Bank of Canada zero-coupon yield curves | free use with attribution; a paid product must tell buyers the data are free from the Bank |
+| `ca/boc_policy_rate.csv` | Bank of Canada (Valet) | as above |
+| `ca/boc_market_participants_survey.txt` | Bank of Canada Market Participants Survey | as above |
+| `cl/bcch_spc_weekly.csv` (bp) | Banco Central de Chile BDE: swap promedio cámara | personal or internal use only; distribution needs authorization. Download it yourself. |
+| `cl/bcch_tpm.csv`, `cl/bcch_eee_tpm_monthly.csv` | BCCh: TPM and Encuesta de Expectativas Económicas | as above |
+| `co/banrep_weekly.csv` (bp), `co/banrep_policy_rate.csv` | Banco de la República: IBR and TES zero-coupon | free reproduction with source and date; commercial use needs authorization |
+
+## Rebuilding the files
+
+The research vintage was collected through each institution's website. Download the series listed above from the
+official sources and write them in the canonical format. Expected columns are in `relfin/data.py` (`MARKETS`).

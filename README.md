@@ -1,0 +1,36 @@
+# relfin — reproducible results for *Modern Physics of Finance* (Relativistic Finance II)
+
+Code that regenerates the results of the companion papers (bridge between maturities, forward volatilities, survey-based term premium). The complete battery of the book is distributed separately.
+
+```
+pip install numpy scipy sympy
+# put the raw files in data/raw/ (see data/README.md), then
+python run_all.py          # runs experiments/e*.py, writes results/results.json and results/tables.md
+```
+
+## Layout
+
+- `relfin/` — library: `clock` (telegraph clock A(T), ζ), `policy` (τ_c), `bridge` (sech^Δ kernel), `hjm`, `premium`, `stringmodel`, `data`, `results`.
+- `experiments/` — one script per result (E01–E04, E09–E11); each writes its block of `results/results.json`.
+- `results/tables.md` — all tables, generated.
+
+## Conventions
+
+- Weekly (Wednesday) changes for every market unless stated; bp; tenors in years.
+- τ_c is measured from the policy rate alone: in-window for full-sample diagnostics, the 12 previous years for out-of-sample tests.
+- Out-of-sample tests are year by year: the model never sees the year it predicts.
+
+## Licence
+
+To be defined by the author before publication. Until then: all rights reserved.
+
+## Disclaimer
+
+Personal academic work by an independent researcher. It may have commercial use; nothing here is investment advice.
+Parts of the code and analysis were developed with AI assistance.
+
+## Papers
+
+- Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. Preliminary version. (`papers/paper1/figures.py` rebuilds its figures.)
+
+Repository: https://github.com/lorande/mp-finance

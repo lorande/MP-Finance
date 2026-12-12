@@ -1,0 +1,21 @@
+{
+ "br/copom_meetings.csv": "3330c7ce8c2eb6d91407e84b526dd4e36c2bdbb1816a3a51e2f8f70626357233",
+ "br/di_zero_daily.csv": "8e56976ae6a7789d20e8ab0121fc5735e0ef711a246a188b393fa7654ade8381",
+ "br/focus_expected_avg_cdi_2003_2017.csv": "b0b853e32d1179edd707cddb6cf1370c00fcfe2d8bd981e874bccaabbd3d44a4",
+ "br/focus_selic_medians_2018_2026.json": "46f08995c5680936b7a9b7e38a1f5de5bca9266e1bf811f8c4ce9a4323c30367",
+ "br/selic_target_changes.csv": "f5336215a5a8a3c77a787419a5b8d258d111269568aac9b1eb83688ca4d81b58",
+ "ca/boc_market_participants_survey.txt": "ed6104ab8d7ebe3fad3d793206978eba1e3d04f6f8ff7adb3208bea1ad1cc47f",
+ "ca/boc_policy_rate.csv": "ee872235761fa151c4ce292bd9687dfbab0f966aed68d03b780dd3b3df24152e",
+ "ca/boc_zero_weekly.csv": "322d9f43a3750a8e31ac3f0aef48b0004ba2c06641d3b4976202d75a2028addd",
+ "cl/bcch_eee_tpm_monthly.csv": "7ffdb8a133abd3f3a18e4dc82b30433509b752ec63465cbacc1db907e369bc20",
+ "cl/bcch_spc_weekly.csv": "a7abf0c3def3e37556461f4822a1169e137f3cc32c4b8d7daa10e7a1991cd678",
+ "cl/bcch_tpm.csv": "8c1df97a9fd97ac0ce63b3fa54efe0133894dab28e95bbc69a1986986ecc4ed0",
+ "co/banrep_policy_rate.csv": "0305d1b9e30ee3ecfacb42726a3ea2ce5dd341c4d39faa1c604f995a5ead6091",
+ "co/banrep_weekly.csv": "41dccc86f8e35649878c7140acc16247aa8bc93f5ea6cd9d630c48fd3900cf6c",
+ "uk/bank_rate_changes.csv": "df8393675f84d1c42d94d2028b0f8c01ff654438ca18902e555dd655a24ea843",
+ "uk/boe_glc_nominal_spot_daily.csv": "8b986698f382f560679d61d5eee9eedfd08a4409f93f999b3c2d2fa6b23af218",
+ "uk/boe_market_participants_survey.txt": "ccb587600d48ea01cf96c1485a470ba2ebdd8c930bd197c6a979a8f9a52f4b89",
+ "us/fed_target_changes.csv": "1b90ee7995c71da6d0b0fdb8fc4ecba61275e73a78c1f4356bbbb6b05e534a0d",
+ "us/spf_tbill3_median.csv": "94e97a8c1cb0e959b5689c6d5ae20d17dad3ad7498d80edb584d912376674b35",
+ "us/ust_cmt_daily.csv": "ff0d9331994fd5b68ab3728181b358dc55e9733322073a269e7fa1205031e02b"
+}
