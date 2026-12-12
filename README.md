@@ -11,7 +11,7 @@ python run_all.py          # runs experiments/e*.py, writes results/results.json
 ## Layout
 
 - `relfin/` — library: `clock` (telegraph clock A(T), ζ), `policy` (τ_c), `bridge` (sech^Δ kernel), `hjm`, `premium`, `stringmodel`, `data`, `results`.
-- `experiments/` — one script per result (E01–E04, E09–E11); each writes its block of `results/results.json`.
+- `experiments/` — one script per result (E01–E04, E09–E16); each writes its block of `results/results.json`.
 - `results/tables.md` — all tables, generated.
 
 ## Conventions
@@ -31,6 +31,8 @@ Parts of the code and analysis were developed with AI assistance.
 
 ## Papers
 
-- Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. Preliminary version. (`papers/paper1/figures.py` rebuilds its figures.)
+- Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. (`papers/paper1/figures.py`; E01-E04, E09, E12, E13)
+- Lorande, M. (2026). Level, Slope, Curvature and Forward-Rate Volatilities from a Parameter-Free Correlation Kernel. Preliminary version. (`papers/paper2/figures.py`; E14, E15)
+- Lorande, M. (2026). Survey-Based Term Premia Across Markets: Level, Propagation and the Policy Share of Yield Variance. Preliminary version. (`papers/paper4/figures.py`; E10, E11, E16)
 
 Repository: https://github.com/lorande/MP-Finance

@@ -52,4 +52,17 @@ if 'e13_benchmarks' in R:
         m = v['median']; h5 = v['vs_hist5']; h1 = v['vs_hist1']
         L.append(f"| {n} | {f(m['kernel'],3)} | {f(m['hist5'],3)} | {h5['mean_diff']:+.3f} [{h5['ci95'][0]:+.3f}, {h5['ci95'][1]:+.3f}], {f(h5['wilcoxon_p'],2)} | {f(m['hist1'],3)} | {f(h1['wilcoxon_p'],3)} | {f(m['kernel_univ'],3)}; {f(m.get('kernel_univ_ex_ante'),3)} | {f(v['delta_median'])} [{f(v['delta_ci95'][0])}, {f(v['delta_ci95'][1])}] | {f(m['kernel_grid'],3)}; {f(v['delta_grid_median'])} [{f(v['delta_grid_ci95'][0])}, {f(v['delta_grid_ci95'][1])}] |")
     L.append('')
+if 'e14_forwards' in R:
+    L += ['## E14. Forward rates between grid points, out of sample (given the year\'s zero-rate vols)', '', '| Market | Fwd-vol error: kernel | one factor | hist. zero corr | Fwd-corr RMSE: kernel | hist. fwd corr | Ex ante vol error: kernel | naive |', '|---|---|---|---|---|---|---|---|']
+    for n, o in R['e14_forwards'].items():
+        m = o['median']; L.append(f"| {n} | {m['vol_bridge']*100:.1f}% | {m['vol_one_factor']*100:.1f}% | {m['vol_hist_zero_corr']*100:.1f}% | {f(m['corr_bridge'],3)} | {f(m['corr_hist_fwd_corr'],3)} | {m['vol_bridge_ex_ante']*100:.1f}% | {m['vol_naive_prev_fwd']*100:.1f}% |")
+    L.append('')
+if 'e15_pca' in R:
+    L += ['## E15. Principal components: sample vs kernel-implied (median across years)', '', '| Market | Shares sample (%) | Shares kernel (%) | Loading angles (deg) |', '|---|---|---|---|']
+    L += [f"| {n} | {' / '.join(f'{x*100:.1f}' for x in o['median_share_sample'])} | {' / '.join(f'{x*100:.1f}' for x in o['median_share_kernel'])} | {' / '.join(f'{x:.1f}' for x in o['median_angle_deg'])} |" for n, o in R['e15_pca'].items()] + ['']
+if 'e16_premium_stats' in R:
+    L += ['## E16. Premium: level and propagation with 95% block-bootstrap intervals', '', '| Set | θ | Δ_π regression | Δ_π correlations | reg − corr |', '|---|---|---|---|---|']
+    for n, o in R['e16_premium_stats']['by_set'].items():
+        L.append(f"| {n} | {f(o['theta'])} [{f(o['theta_ci'][0])}, {f(o['theta_ci'][1])}] | {f(o['delta_reg'])} [{f(o['delta_reg_ci'][0])}, {f(o['delta_reg_ci'][1])}] | {f(o['delta_corr'])} [{f(o['delta_corr_ci'][0])}, {f(o['delta_corr_ci'][1])}] | [{f(o['diff_ci'][0])}, {f(o['diff_ci'][1])}] |")
+    L += ['', '| Realized − ex ante | difference (bp) [95% CI] |', '|---|---|'] + [f"| {k} | {v['diff']:+.0f} [{v['ci95'][0]:+.0f}, {v['ci95'][1]:+.0f}] |" for k, v in R['e16_premium_stats']['realized_vs_ex_ante'].items()] + ['']
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')

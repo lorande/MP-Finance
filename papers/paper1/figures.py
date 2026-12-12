@@ -20,7 +20,7 @@ for n in cols:
         if m.sum() >= 8: mid.append((a + b) / 2); med.append(np.median(Cv[m])); lo.append(np.percentile(Cv[m], 25)); hi.append(np.percentile(Cv[m], 75))
     mid = np.array(mid); ax.errorbar(mid + (list(cols).index(n) - 2) * 0.02, med, yerr=[np.array(med) - lo, np.array(hi) - med], fmt='o', ms=3, lw=0.8, color=cols[n], label=n)
 x = np.linspace(0, 2.4, 200); ax.plot(x, np.cosh(x) ** -0.5, 'k-', lw=1.4, label=r'$\mathrm{sech}^{1/2}(\Delta\zeta)$')
-ax.set_xlabel(r'$|\zeta_i-\zeta_j|$,  $\zeta=\frac{1}{2}\ln A(T;\tau_c)$, $\tau_c$ from the 12 prior years of policy decisions')
+ax.set_xlabel(r'$|\zeta_i-\zeta_j|$,  $\zeta=\frac{1}{2}\ln(A/A_{\rm ref})$, $\tau_c$ from the 12 prior years of policy decisions')
 ax.set_ylabel('correlation of weekly changes\n(out-of-sample year)'); ax.set_ylim(0, 1.02); ax.legend(frameon=False, fontsize=7, ncol=2)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig1_kernel.pdf')); plt.close(fig)
 # Figure 2: yearly OOS RMSE, bridge vs string vs ln T
