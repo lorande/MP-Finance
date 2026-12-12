@@ -33,4 +33,4 @@ Parts of the code and analysis were developed with AI assistance.
 
 - Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. Preliminary version. (`papers/paper1/figures.py` rebuilds its figures.)
 
-Repository: https://github.com/lorande/mp-finance
+Repository: https://github.com/lorande/MP-Finance
