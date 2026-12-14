@@ -76,4 +76,9 @@ if 'e18_premium_final' in R:
     for n, v in o['by_set'].items():
         sp = v['split_ex_ante']; L.append(f"| {n} | {f(sp['sech_zeta'],3)} | {f(sp['sech_logT'],3)} | {f(sp['exp_dT'],3)} | {v['diff_vs_logT']:+.3f} [{v['diff_vs_logT_ci'][0]:+.3f}, {v['diff_vs_logT_ci'][1]:+.3f}] | {v['diff_vs_exp']:+.3f} [{v['diff_vs_exp_ci'][0]:+.3f}, {v['diff_vs_exp_ci'][1]:+.3f}] |")
     L += ['', f"Pairwise equality of Δ_π rejected at 5% in {sum(p < 0.05 for p in o['delta_equality_p'].values())} of {len(o['delta_equality_p'])} pairs.", '']
+if 'e19_policy_share_derivation' in R:
+    o = R['e19_policy_share_derivation']; L += ['## E19. Derivation check for R²(T) = 1/(1 + χA(T)), DI 2018-26', '', '| h (weeks) | v_π ∝ A^b | v_E ∝ A^b | v_π/v_E ∝ A^b [90%] | χ(R²) | χh from ratio [90%] |', '|---|---|---|---|---|---|']
+    for n, v in sorted(o['by_h'].items(), key=lambda kv: int(kv[0][1:-1])):
+        L.append(f"| {n[1:-1]} | {v['b_vP']:.2f} | {v['b_vE']:+.2f} | {v['b_ratio']:.2f} [{v['b_ratio_ci90'][0]:.2f}, {v['b_ratio_ci90'][1]:.2f}] | {v['chi']:.2f} | {v['chi_ratio_h']:.1f} [{v['chi_ratio_h_ci90'][0]:.1f}, {v['chi_ratio_h_ci90'][1]:.1f}] |")
+    L += ['', f"Median over maturities: sd(survey revisions) ∝ h^{o['median_growth']['E']:.2f}, sd(premium changes) ∝ h^{o['median_growth']['pi']:.2f}.", '']
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')
