@@ -1,6 +1,6 @@
-# relfin — reproducible results for *Modern Physics of Finance* (Relativistic Finance II)
+# relfin — reproducible results for *Modern Physics of Finance*
 
-Code that regenerates the results of the companion papers (bridge between maturities, forward volatilities, survey-based term premium). The complete battery of the book is distributed separately.
+Code that regenerates the results of the companion papers (bridge between maturities, forward volatilities, contraction of equity correlations, survey-based term premium). The complete battery of the book is distributed separately.
 
 ```
 pip install numpy scipy sympy
@@ -10,13 +10,14 @@ python run_all.py          # runs experiments/e*.py, writes results/results.json
 
 ## Layout
 
-- `relfin/` — library: `clock` (telegraph clock A(T), ζ), `policy` (τ_c), `bridge` (sech^Δ kernel), `hjm`, `premium`, `stringmodel`, `data`, `results`.
-- `experiments/` — one script per result (E01–E04, E09–E19); each writes its block of `results/results.json`.
+- `relfin/` — library: `clock` (telegraph clock A(T), ζ), `policy` (τ_c), `bridge` (sech^Δ kernel), `hjm`, `premium`, `stringmodel`, `equity` (French Data Library industry portfolios; contraction of correlation distances), `data`, `results`.
+- `experiments/` — one script per result (E01–E04, E09–E22); each writes its block of `results/results.json`.
 - `results/tables.md` — all tables, generated.
 
 ## Conventions
 
-- Weekly (Wednesday) changes for every market unless stated; bp; tenors in years.
+- Rates: weekly (Wednesday) changes for every market unless stated; bp; tenors in years.
+- Equities (E20–E22): daily value-weighted industry returns, correlations within calendar quarters, market return = Mkt-RF + RF.
 - τ_c is measured from the policy rate alone: in-window for full-sample diagnostics, the 12 previous years for out-of-sample tests.
 - Out-of-sample tests are year by year: the model never sees the year it predicts.
 
@@ -33,6 +34,7 @@ Parts of the code and analysis were developed with AI assistance.
 
 - Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. (`papers/paper1/figures.py`; E01-E04, E09, E12, E13)
 - Lorande, M. (2026). Level, Slope, Curvature and Forward-Rate Volatilities from a Parameter-Free Correlation Kernel. (`papers/paper2/figures.py`; E14, E15)
+- Lorande, M. (2026). Market Volatility and the Common Contraction of Correlation Distances: A Century of US Industry Returns. Preliminary version. (`papers/paper3/figures.py`; E20-E22)
 - Lorande, M. (2026). Survey-Based Term Premia Across Markets: Level, Co-movement and the Policy Share of Yield Variance. (`papers/paper4/figures.py`; E10, E11, E16-E19)
 
 Repository: https://github.com/lorande/MP-Finance
