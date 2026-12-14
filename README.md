@@ -32,7 +32,7 @@ Parts of the code and analysis were developed with AI assistance.
 ## Papers
 
 - Lorande, M. (2026). A Parameter-Free Correlation Kernel for Interest-Rate Changes Across Maturities. (`papers/paper1/figures.py`; E01-E04, E09, E12, E13)
-- Lorande, M. (2026). Level, Slope, Curvature and Forward-Rate Volatilities from a Parameter-Free Correlation Kernel. Preliminary version. (`papers/paper2/figures.py`; E14, E15)
-- Lorande, M. (2026). Survey-Based Term Premia Across Markets: Level, Propagation and the Policy Share of Yield Variance. Preliminary version. (`papers/paper4/figures.py`; E10, E11, E16-E19)
+- Lorande, M. (2026). Level, Slope, Curvature and Forward-Rate Volatilities from a Parameter-Free Correlation Kernel. (`papers/paper2/figures.py`; E14, E15)
+- Lorande, M. (2026). Survey-Based Term Premia Across Markets: Level, Co-movement and the Policy Share of Yield Variance. (`papers/paper4/figures.py`; E10, E11, E16-E19)
 
 Repository: https://github.com/lorande/MP-Finance

@@ -75,10 +75,12 @@ if 'e18_premium_final' in R:
     o = R['e18_premium_final']; L += ['## E18. Premium kernels with ex ante τ_c (split sample), bootstrap differences, φ vs R²', '', '| Set | split: sech ζ | sech ½lnT | exp ΔT | in-sample diff vs lnT [CI] | vs exp [CI] |', '|---|---|---|---|---|---|']
     for n, v in o['by_set'].items():
         sp = v['split_ex_ante']; L.append(f"| {n} | {f(sp['sech_zeta'],3)} | {f(sp['sech_logT'],3)} | {f(sp['exp_dT'],3)} | {v['diff_vs_logT']:+.3f} [{v['diff_vs_logT_ci'][0]:+.3f}, {v['diff_vs_logT_ci'][1]:+.3f}] | {v['diff_vs_exp']:+.3f} [{v['diff_vs_exp_ci'][0]:+.3f}, {v['diff_vs_exp_ci'][1]:+.3f}] |")
-    L += ['', f"Pairwise equality of Δ_π rejected at 5% in {sum(p < 0.05 for p in o['delta_equality_p'].values())} of {len(o['delta_equality_p'])} pairs.", '']
+    L += ['', f"Pairwise equality of Δ_π rejected at 5% in {sum(p < 0.05 for p in o['delta_equality_p'].values())} of {len(o['delta_equality_p'])} pairs (unadjusted); {sum(p < 0.05 for p in o.get('delta_equality_p_holm', {}).values())} after Holm adjustment.", '']
 if 'e19_policy_share_derivation' in R:
-    o = R['e19_policy_share_derivation']; L += ['## E19. Derivation check for R²(T) = 1/(1 + χA(T)), DI 2018-26', '', '| h (weeks) | v_π ∝ A^b | v_E ∝ A^b | v_π/v_E ∝ A^b [90%] | χ(R²) | χh from ratio [90%] |', '|---|---|---|---|---|---|']
+    o = R['e19_policy_share_derivation']; L += ['## E19. Derivation check for R²(T) ≈ 1/(1 + χA(T)), DI 2018-26 (R² = (1+γ)²/(1+v_π/v_E+2γ))', '', '| h (weeks) | γ range | v_π ∝ A^b | v_E ∝ A^b | v_π/v_E ∝ A^b [95%] | χ(R²) /y | χh, h in years [95%] |', '|---|---|---|---|---|---|---|']
     for n, v in sorted(o['by_h'].items(), key=lambda kv: int(kv[0][1:-1])):
-        L.append(f"| {n[1:-1]} | {v['b_vP']:.2f} | {v['b_vE']:+.2f} | {v['b_ratio']:.2f} [{v['b_ratio_ci90'][0]:.2f}, {v['b_ratio_ci90'][1]:.2f}] | {v['chi']:.2f} | {v['chi_ratio_h']:.1f} [{v['chi_ratio_h_ci90'][0]:.1f}, {v['chi_ratio_h_ci90'][1]:.1f}] |")
-    L += ['', f"Median over maturities: sd(survey revisions) ∝ h^{o['median_growth']['E']:.2f}, sd(premium changes) ∝ h^{o['median_growth']['pi']:.2f}.", '']
+        L.append(f"| {n[1:-1]} | {min(v['gamma']):+.2f} to {max(v['gamma']):+.2f} | {v['b_vP']:.2f} | {v['b_vE']:+.2f} | {v['b_ratio']:.2f} [{v['b_ratio_ci95'][0]:.2f}, {v['b_ratio_ci95'][1]:.2f}] | {v['chi_r2']:.2f} | {v['chi_ratio_hy']:.3f} [{v['chi_ratio_hy_ci95'][0]:.3f}, {v['chi_ratio_hy_ci95'][1]:.3f}] |")
+    ce = o['chi_exponent']
+    L += ['', f"Exponent of χ in h: {ce['ratio']:.2f} [{ce['ratio_ci95'][0]:.2f}, {ce['ratio_ci95'][1]:.2f}] (variance ratio), {ce['r2']:.2f} [{ce['r2_ci95'][0]:.2f}, {ce['r2_ci95'][1]:.2f}] (R² fit).",
+          f"Median over maturities: sd(survey revisions) ∝ h^{o['median_growth']['E']:.2f}, sd(premium changes) ∝ h^{o['median_growth']['pi']:.2f}.", '']
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')

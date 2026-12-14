@@ -60,6 +60,12 @@ for i in range(len(labs)):
         a, b = dists[labs[i]], dists[labs[j]]; n = min(len(a), len(b)); d = a[:n] - b[:n]
         p = 2 * min(np.mean(d <= 0), np.mean(d >= 0)); pw[f'{labs[i]} | {labs[j]}'] = float(p)
 sig = [k for k, v in pw.items() if v < 0.05]
+# Holm step-down adjustment for the multiple pairwise tests
+ks = sorted(pw, key=pw.get); m = len(ks); holm = {}; run = 0.0
+for r, k in enumerate(ks):
+    run = max(run, min(1.0, (m - r) * pw[k])); holm[k] = run
+sig_h = [k for k in pw if holm[k] < 0.05]
+P(f'Holm-adjusted: {len(sig_h)} of {len(pw)} pairs differ at 5%'); [P('   ' + k + f' p_holm={holm[k]:.3f}') for k in sig_h]
 P(f'pairwise equality of Delta_pi: {len(sig)} of {len(pw)} pairs differ at 5%'); [P('   ' + k + f' p={pw[k]:.3f}') for k in pw]
 # (d) phi vs R2 fit
 D, T, Pm, Y, E = premium.di_2018_2026(); k = T <= 5; T, Y, E = T[k], Y[:, k], E[:, k]; tc = policy.tau_c(data.load('DI').policy, dt.date(2026, 12, 31), start=dt.date(2018, 1, 1)); fits = {}
@@ -69,4 +75,4 @@ for h in [4, 13]:
     for nm, v in [('phi', phi), ('R2', r2)]:
         r = least_squares(lambda p: np.log(1 / (1 + p[0] * clock.A(T, tc))) - np.log(v), [0.3], bounds=([0], [np.inf])); res[nm] = dict(chi=float(r.x[0]), log_rmse=float(np.sqrt(np.mean(r.fun ** 2))))
     fits[f'h{h}w'] = res; P(f'{h}-week: phi fit chi {res["phi"]["chi"]:.2f} log RMSE {res["phi"]["log_rmse"]:.3f} | R2 fit chi {res["R2"]["chi"]:.2f} log RMSE {res["R2"]["log_rmse"]:.3f}')
-results.put('e18_premium_final', dict(by_set=out, delta_equality_p=pw, phi_vs_r2=fits))
+results.put('e18_premium_final', dict(by_set=out, delta_equality_p=pw, delta_equality_p_holm=holm, phi_vs_r2=fits))
