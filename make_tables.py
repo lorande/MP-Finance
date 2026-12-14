@@ -65,4 +65,10 @@ if 'e16_premium_stats' in R:
     for n, o in R['e16_premium_stats']['by_set'].items():
         L.append(f"| {n} | {f(o['theta'])} [{f(o['theta_ci'][0])}, {f(o['theta_ci'][1])}] | {f(o['delta_reg'])} [{f(o['delta_reg_ci'][0])}, {f(o['delta_reg_ci'][1])}] | {f(o['delta_corr'])} [{f(o['delta_corr_ci'][0])}, {f(o['delta_corr_ci'][1])}] | [{f(o['diff_ci'][0])}, {f(o['diff_ci'][1])}] |")
     L += ['', '| Realized − ex ante | difference (bp) [95% CI] |', '|---|---|'] + [f"| {k} | {v['diff']:+.0f} [{v['ci95'][0]:+.0f}, {v['ci95'][1]:+.0f}] |" for k, v in R['e16_premium_stats']['realized_vs_ex_ante'].items()] + ['']
+if 'e17_premium_robustness' in R:
+    o = R['e17_premium_robustness']; L += ['## E17. Premium co-movement: robustness', '', '| Set | Δ corr (all) | Δ corr (excl. T_L) | Δ reg by T_L | harmonized corr / reg | RMSE in/split: sech ζ | sech ½lnT | exp ΔT |', '|---|---|---|---|---|---|---|---|']
+    for n, v in o['by_set'].items():
+        hz = v.get('harmonized', {}); k = v['kernels']
+        L.append(f"| {n} | {f(v['delta_corr_all'])} | {f(v['delta_corr_excl'])} | {', '.join(f'{t}: {f(d)}' for t, d in v['delta_reg_by_TL'].items())} | {f(hz.get('delta_corr'))} / {f(hz.get('delta_reg'))} | {f(k['sech_zeta']['rmse_in'],3)}/{f(k['sech_zeta']['rmse_split'],3)} | {f(k['sech_logT']['rmse_in'],3)}/{f(k['sech_logT']['rmse_split'],3)} | {f(k['exp_dT']['rmse_in'],3)}/{f(k['exp_dT']['rmse_split'],3)} |")
+    L.append('')
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')
