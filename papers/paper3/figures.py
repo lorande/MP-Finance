@@ -20,7 +20,7 @@ axs[0].set_ylabel(r'quarter effect: geometric mean of $1-\rho_{ij}$'); axs[0].le
 axs[0].set_title('12 industries, 401 quarters', fontsize=8)
 v = E22['shape']['49']; lo, hi = np.array(v['dist_low']), np.array(v['dist_high'])
 axs[1].plot(lo, hi, 'o', ms=1.6, color='#1f4e79', alpha=0.5)
-r = np.exp(np.mean(np.log(hi / lo))); g = np.linspace(lo.min(), lo.max(), 10); axs[1].plot(g, r * g, 'k-', lw=1, label=f'common factor {r:.2f}'); axs[1].plot(g, g, ':', color='gray', lw=0.8, label='no change')
+r = np.exp(np.mean(np.log(hi / lo))); g = np.linspace(lo.min(), lo.max(), 10); axs[1].plot(g, r * g, 'k-', lw=1, label=f'common factor on $1-\\rho$: {r:.2f} (distance {np.sqrt(r):.2f})'); axs[1].plot(g, g, ':', color='gray', lw=0.8, label='no change')
 axs[1].set_xlabel(r'mean $1-\rho_{ij}$, low-volatility tercile'); axs[1].set_ylabel(r'mean $1-\rho_{ij}$, high-volatility tercile'); axs[1].legend(frameon=False, fontsize=6.5)
 axs[1].set_title('49 industries (36 complete), 630 pairs', fontsize=8)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig1_contraction.pdf')); print('ok')

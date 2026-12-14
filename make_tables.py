@@ -85,16 +85,16 @@ if 'e19_policy_share_derivation' in R:
           f"Median over maturities: sd(survey revisions) ∝ h^{o['median_growth']['E']:.2f}, sd(premium changes) ∝ h^{o['median_growth']['pi']:.2f}.", '']
 if 'e20_contraction_law' in R:
     o = R['e20_contraction_law']; L += ['## E20. Contraction of correlation distances with market volatility, US industries 1926-2026 (quarters)', '',
-        '| Industries | κ₂ [95%] | pair κ₂ median [IQR] | quarter effect share | interaction / noise | R² quarter effect on ln σ_m | η_σ | η_D | 2(η_σ−η_D) | dlnN_eff/dlnσ (implied) |', '|---|---|---|---|---|---|---|---|---|---|']
+        '| Industries | κ₂ [95%] | pair κ₂ median [IQR] | quarter effect share | interaction / noise | R² quarter effect on ln σ_m | η_σ | η_D | 2(η_σ−η_D) | dlnN_eff/dlnσ (implied exact / equicorr.) |', '|---|---|---|---|---|---|---|---|---|---|']
     for k, v in sorted(o.items(), key=lambda kv: int(kv[0])):
-        L.append(f"| {k} ({v['n_ind']}) | {v['kappa2']:.3f} [{v['kappa2_ci'][0]:.3f}, {v['kappa2_ci'][1]:.3f}] | {v['pair_slope_median']:.3f} [{v['pair_slope_iqr'][0]:.3f}, {v['pair_slope_iqr'][1]:.3f}] | {v['share_time']:.2f} | {v['inter_over_noise']:.2f} | {v['r2_delta_on_vol']:.2f} | {v['eta_s']:.2f} | {v['eta_D']:.2f} | {v['kappa2_identity']:.3f} | {v['elasticity_neff']:.2f} ({v['elasticity_neff_implied']:.2f}) |")
+        L.append(f"| {k} ({v['n_ind']}) | {v['kappa2']:.3f} [{v['kappa2_ci'][0]:.3f}, {v['kappa2_ci'][1]:.3f}] | {v['pair_slope_median']:.3f} [{v['pair_slope_iqr'][0]:.3f}, {v['pair_slope_iqr'][1]:.3f}] | {v['share_time']:.2f} | {v['inter_over_noise']:.2f} | {v['r2_delta_on_vol']:.2f} | {v['eta_s']:.2f} | {v['eta_D']:.2f} | {v['kappa2_identity']:.3f} | {v['elasticity_neff']:.2f} ({v['elasticity_neff_implied']:.2f} / {v.get('elasticity_neff_implied_equicorr', float('nan')):.2f}) |")
     L.append('')
 if 'e21_contraction_models' in R:
-    o = R['e21_contraction_models']; L += ['## E21. One-parameter models of the quarterly correlation matrix (RMSE), reference = previous 10 years', '',
-        '| Industries | in sample: contraction / beta / shift | ex ante: contraction / beta / shift / static / previous | contraction − beta ex ante [95%] | contraction − shift ex ante [95%] |', '|---|---|---|---|---|']
+    o = R['e21_contraction_models']; L += ['## E21. One-parameter models of the quarterly correlation matrix (RMSE), reference = previous 10 years; out of sample conditional on realized σ_m', '',
+        '| Industries | in sample: contraction / beta / shift | OOS: contraction / beta / shift / static / previous | contraction − beta OOS [95%] | contraction − shift OOS [95%] | not PSD: contraction fit/pred, shift fit/pred |', '|---|---|---|---|---|---|']
     for k, v in sorted(o.items(), key=lambda kv: int(kv[0])):
         i, e = v['in_sample'], v['ex_ante']; db, ds = v['diff_ex']['beta'], v['diff_ex']['shift']
-        L.append(f"| {k} | {i['contraction']:.4f} / {i['beta']:.4f} / {i['shift']:.4f} | {e['contraction']:.4f} / {e['beta']:.4f} / {e['shift']:.4f} / {e['static']:.4f} / {e['previous']:.4f} | {db[0]:+.4f} [{db[1]:+.4f}, {db[2]:+.4f}] | {ds[0]:+.4f} [{ds[1]:+.4f}, {ds[2]:+.4f}] |")
+        L.append(f"| {k} | {i['contraction']:.4f} / {i['beta']:.4f} / {i['shift']:.4f} | {e['contraction']:.4f} / {e['beta']:.4f} / {e['shift']:.4f} / {e['static']:.4f} / {e['previous']:.4f} | {db[0]:+.4f} [{db[1]:+.4f}, {db[2]:+.4f}] | {ds[0]:+.4f} [{ds[1]:+.4f}, {ds[2]:+.4f}] | {v['validity']['not_psd_contraction_fit']:.3f}/{v['validity']['not_psd_contraction_pred']:.3f}, {v['validity']['not_psd_shift_fit']:.3f}/{v['validity']['not_psd_shift_pred']:.3f} |")
     L.append('')
 if 'e22_contraction_shape' in R:
     o = R['e22_contraction_shape']; L += ['## E22. Shape of the distance profile (high vs low volatility terciles) and κ₂ by era', '',
@@ -103,4 +103,11 @@ if 'e22_contraction_shape' in R:
         er = o['eras'][k]; f2 = lambda e: f"{er[e]['kappa2']:.2f} [{er[e]['ci'][0]:.2f}, {er[e]['ci'][1]:.2f}]" if e in er else '-'
         L.append(f"| {k} | {v['corr_high_low']:.3f} | {v['bench_corr_median']:.3f} ({v['bench_corr_p05']:.3f}) | {v['log_ratio_mean']:.3f} | {v['log_ratio_sd']:.3f} | {f2('1926-1945')} | {f2('1946-1972')} | {f2('1973-1999')} | {f2('2000-2026')} |")
     L += ['', 'Treasury contrast (not in paper 3): ' + '; '.join(f"{k} κ₂ {v['kappa2']:.2f} [{v['ci'][0]:.2f}, {v['ci'][1]:.2f}]" for k, v in o['treasury'].items()), '']
+if 'e23_contraction_robustness' in R:
+    o = R['e23_contraction_robustness']; L += ['## E23. Robustness of the contraction law', '',
+        '| Industries | κ | era FE [95%] | decade FE [95%] | half-years [95%] | years [95%] | constant betas imply | MST common edges high/low (halves, p05) | cophenetic corr high/low (halves, p05) |', '|---|---|---|---|---|---|---|---|---|']
+    for k in sorted(o['fe'], key=int):
+        a, w, c, h = o['fe'][k], o['windows'][k], o['const_beta'][k], o['hierarchy'][k]
+        L.append(f"| {k} | {a['kappa']:.3f} | {a['kappa_era_fe']:.3f} [{a['kappa_era_fe_ci'][0]:.3f}, {a['kappa_era_fe_ci'][1]:.3f}] | {a['kappa_decade_fe']:.3f} [{a['kappa_decade_fe_ci'][0]:.3f}, {a['kappa_decade_fe_ci'][1]:.3f}] | {w['half']['kappa']:.3f} [{w['half']['ci'][0]:.3f}, {w['half']['ci'][1]:.3f}] | {w['year']['kappa']:.3f} [{w['year']['ci'][0]:.3f}, {w['year']['ci'][1]:.3f}] | {c['kappa_implied']:.3f} | {h['mst_common_high_low']:.2f} ({h['bench_mst_median']:.2f}, {h['bench_mst_p05']:.2f}) | {h['coph_corr_high_low']:.3f} ({h['bench_coph_median']:.3f}, {h['bench_coph_p05']:.3f}) |")
+    L += [''] + [f"49 industries 1969-2026, {k} ({v['n_ind']}): κ {v['kappa']:.3f} [{v['ci'][0]:.3f}, {v['ci'][1]:.3f}]" for k, v in o['selection49'].items()] + ['']
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')
