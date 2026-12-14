@@ -71,4 +71,9 @@ if 'e17_premium_robustness' in R:
         hz = v.get('harmonized', {}); k = v['kernels']
         L.append(f"| {n} | {f(v['delta_corr_all'])} | {f(v['delta_corr_excl'])} | {', '.join(f'{t}: {f(d)}' for t, d in v['delta_reg_by_TL'].items())} | {f(hz.get('delta_corr'))} / {f(hz.get('delta_reg'))} | {f(k['sech_zeta']['rmse_in'],3)}/{f(k['sech_zeta']['rmse_split'],3)} | {f(k['sech_logT']['rmse_in'],3)}/{f(k['sech_logT']['rmse_split'],3)} | {f(k['exp_dT']['rmse_in'],3)}/{f(k['exp_dT']['rmse_split'],3)} |")
     L.append('')
+if 'e18_premium_final' in R:
+    o = R['e18_premium_final']; L += ['## E18. Premium kernels with ex ante τ_c (split sample), bootstrap differences, φ vs R²', '', '| Set | split: sech ζ | sech ½lnT | exp ΔT | in-sample diff vs lnT [CI] | vs exp [CI] |', '|---|---|---|---|---|---|']
+    for n, v in o['by_set'].items():
+        sp = v['split_ex_ante']; L.append(f"| {n} | {f(sp['sech_zeta'],3)} | {f(sp['sech_logT'],3)} | {f(sp['exp_dT'],3)} | {v['diff_vs_logT']:+.3f} [{v['diff_vs_logT_ci'][0]:+.3f}, {v['diff_vs_logT_ci'][1]:+.3f}] | {v['diff_vs_exp']:+.3f} [{v['diff_vs_exp_ci'][0]:+.3f}, {v['diff_vs_exp_ci'][1]:+.3f}] |")
+    L += ['', f"Pairwise equality of Δ_π rejected at 5% in {sum(p < 0.05 for p in o['delta_equality_p'].values())} of {len(o['delta_equality_p'])} pairs.", '']
 open(os.path.join(here, 'results', 'tables.md'), 'w').write('\n'.join(L) + '\n'); print('results/tables.md written')
