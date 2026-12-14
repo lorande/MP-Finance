@@ -87,7 +87,8 @@ def n_eff(C):
     l = np.linalg.eigvalsh(C); return float(l.sum() ** 2 / (l ** 2).sum())
 
 def nearest_corr(P, eps=1e-8):
-    """Clip negative eigenvalues and rescale to unit diagonal (returns P unchanged if already valid)."""
+    """Spectral correction and renormalization: negative eigenvalues set to eps, M rebuilt, D^{-1/2} M D^{-1/2} with D = diag(M).
+    Returns P unchanged if already valid. Not the nearest correlation matrix."""
     w, V = np.linalg.eigh((P + P.T) / 2)
     if w[0] >= -1e-12:
         return P

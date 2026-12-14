@@ -14,7 +14,7 @@ RMSE over the upper triangle; 95% circular block bootstrap (8-quarter blocks) fo
 Validity: 1 - rho = s^2 (1 - rho0) gives C = s^2 C0 + (1 - s^2) 11'; it is a correlation matrix for 0 < s <= 1 and,
 for s > 1, iff s^2 <= m / (m - 1) with m = 1' C0^{-1} 1. We record how often fitted or predicted parameters leave
 the set of valid matrices (minimum eigenvalue < 0), for the contraction and the shift, and repeat the comparison after
-projecting every model's matrix onto the valid set (negative eigenvalues clipped, unit diagonal restored)."""
+applying a spectral correction and renormalization to every model's matrix (negative eigenvalues set to eps, D^{-1/2} M D^{-1/2})."""
 from _common import *
 from relfin import equity
 rng = np.random.default_rng(21)
@@ -65,7 +65,7 @@ for L in [5, 12, 17, 30, 49]:
              diff_in={k: [float(np.mean(A[:, 0] - A[:, j]))] + ci(A[:, 0] - A[:, j]) for j, k in [(1, 'beta'), (2, 'shift')]},
              diff_ex={k: [float(np.mean(A[:, 3] - A[:, j]))] + ci(A[:, 3] - A[:, j]) for j, k in [(4, 'beta'), (5, 'shift'), (6, 'static'), (7, 'previous')]}, validity=validity, psd=psd)
     out[str(L)] = o
-    P('      PSD-projected: in ' + ', '.join(f'{k} {v:.4f}' for k, v in psd['in_sample'].items()) + ' | oos ' + ', '.join(f'{k} {v:.4f}' for k, v in psd['oos'].items()) + ' | contraction minus (oos): ' + '; '.join(f'{k} {v[0]:+.4f} [{v[1]:+.4f},{v[2]:+.4f}]' for k, v in psd['diff_oos'].items()) + ' | in: ' + '; '.join(f'{k} {v[0]:+.4f} [{v[1]:+.4f},{v[2]:+.4f}]' for k, v in psd['diff_in'].items()))
+    P('      PSD-corrected: in ' + ', '.join(f'{k} {v:.4f}' for k, v in psd['in_sample'].items()) + ' | oos ' + ', '.join(f'{k} {v:.4f}' for k, v in psd['oos'].items()) + ' | contraction minus (oos): ' + '; '.join(f'{k} {v[0]:+.4f} [{v[1]:+.4f},{v[2]:+.4f}]' for k, v in psd['diff_oos'].items()) + ' | in: ' + '; '.join(f'{k} {v[0]:+.4f} [{v[1]:+.4f},{v[2]:+.4f}]' for k, v in psd['diff_in'].items()))
     P('      validity: ' + ', '.join(f'{k} {v:.3f}' for k, v in validity.items()))
     P(f'{L:2d} industries, {n} quarters | in sample: ' + ', '.join(f'{k} {v:.4f}' for k, v in o['in_sample'].items()) +
       ' | out of sample (conditional): ' + ', '.join(f'{k} {v:.4f}' for k, v in o['ex_ante'].items()))

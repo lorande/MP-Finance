@@ -198,7 +198,7 @@ Median over maturities: sd(survey revisions) ∝ h^0.85, sd(premium changes) ∝
 
 ## E21. One-parameter models of the quarterly correlation matrix (RMSE), reference = previous 10 years; out of sample conditional on realized σ_m
 
-| Industries | in sample: contraction / beta / shift | OOS: contraction / beta / shift / static / previous | contraction − beta OOS [95%] | contraction − shift OOS [95%] | not PSD: contraction fit/pred, shift fit/pred | PSD-projected OOS: contraction / beta / shift; contraction − shift [95%] |
+| Industries | in sample: contraction / beta / shift | OOS: contraction / beta / shift / static / previous | contraction − beta OOS [95%] | contraction − shift OOS [95%] | not PSD: contraction fit/pred, shift fit/pred | PSD-corrected OOS: contraction / beta / shift; contraction − shift [95%] |
 |---|---|---|---|---|---|---|
 | 5 | 0.0587 / 0.0631 / 0.0685 | 0.1042 / 0.1268 / 0.1084 / 0.1240 / 0.1179 | -0.0226 [-0.0348, -0.0113] | -0.0042 [-0.0080, -0.0003] | 0.000/0.000, 0.083/0.044 | 0.1042 / 0.1268 / 0.1070; -0.0028 [-0.0066, +0.0011] |
 | 12 | 0.0982 / 0.1031 / 0.1012 | 0.1390 / 0.1656 / 0.1399 / 0.1647 / 0.1549 | -0.0266 [-0.0434, -0.0125] | -0.0009 [-0.0046, +0.0028] | 0.006/0.003, 0.175/0.078 | 0.1389 / 0.1656 / 0.1387; +0.0002 [-0.0033, +0.0037] |
