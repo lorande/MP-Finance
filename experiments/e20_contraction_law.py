@@ -48,12 +48,14 @@ for L in equity.LEVELS:
     eta_s = float(np.polyfit(lv, lss, 1)[0]); eta_D = float(np.polyfit(lv, lsd, 1)[0]); k2_pred = 2 * (eta_s - eta_D)
     lmr = np.log(1 - np.mean(1 - np.exp(Y), 1)); k2_mean = -float(np.polyfit(lv, lmr, 1)[0])
     ln_nef = np.array([r[5] for r in rows]); e_nef = float(np.polyfit(lv, ln_nef, 1)[0])
+    fq = np.array([r[4] for r in rows])
     # bootstrap over quarters (blocks of 8 quarters) for kappa and identity
     B = []
     for _ in range(500):
         st = rng.integers(0, nq, int(np.ceil(nq / 8))); i = np.concatenate([np.arange(k, k + 8) % nq for k in st])[:nq]
         xi = lv[i] - lv[i].mean(); Yi = Y[i] - Y[i].mean(0)
-        B.append(((xi @ Yi).sum() / (xi @ xi) / npair, np.polyfit(lv[i], lsd[i], 1)[0], np.polyfit(lv[i], ln_nef[i], 1)[0], np.polyfit(lv[i], lss[i], 1)[0]))
+        kb = -(xi @ Yi).sum() / (xi @ xi) / npair; nb = np.polyfit(lv[i], ln_nef[i], 1)[0]
+        B.append(((xi @ Yi).sum() / (xi @ xi) / npair, np.polyfit(lv[i], lsd[i], 1)[0], nb, np.polyfit(lv[i], lss[i], 1)[0], nb - (-kb * fq[i].mean())))
     B = np.array(B); ci = lambda k: [float(np.percentile(B[:, k], 2.5)), float(np.percentile(B[:, k], 97.5))]
     o = dict(n_ind=int(full.sum()), n_quarters=nq, first=str(rows[0][0]), kappa2=-b_common, kappa2_ci=[-ci(0)[1], -ci(0)[0]],
              pair_slope_median=float(np.median(-b_pair)), pair_slope_iqr=[float(np.percentile(-b_pair, 25)), float(np.percentile(-b_pair, 75))],
@@ -63,11 +65,11 @@ for L in equity.LEVELS:
     # N_eff implied by the contraction: exact local formula averaged over quarters, and equicorrelation approximation
     o['series'] = dict(quarter=[str(r[0]) for r in rows], ln_sigma_m=lv.tolist(), quarter_effect=(delta + Y.mean()).tolist()); o['pair_slopes'] = (-b_pair).tolist()
     rb = o['mean_rho']; Nn = o['n_ind']; o['elasticity_neff_implied_equicorr'] = float(-2 * (Nn - 1) * rb * (1 - rb) * o['kappa2'] / (1 + (Nn - 1) * rb ** 2))
-    o['elasticity_neff_implied'] = float(-o['kappa2'] * np.mean([r[4] for r in rows]))
+    o['elasticity_neff_implied'] = float(-o['kappa2'] * np.mean([r[4] for r in rows])); o['neff_gap'] = o['elasticity_neff'] - o['elasticity_neff_implied']; o['neff_gap_ci'] = ci(4)
     out[str(L)] = o
     P(f'{L:2d} industries ({o["n_ind"]} complete), {nq} quarters from {o["first"]}: kappa2 = -dln(1-rho)/dln sigma_m = {o["kappa2"]:.3f} '
       f'[{o["kappa2_ci"][0]:.3f},{o["kappa2_ci"][1]:.3f}] | pair slopes median {o["pair_slope_median"]:.3f} IQR [{o["pair_slope_iqr"][0]:.3f},{o["pair_slope_iqr"][1]:.3f}]')
     P(f'     variance shares of ln(1-rho) within pairs: common quarter effect {o["share_time"]:.2f}, interaction {o["share_inter"]:.2f}; '
       f'interaction / sampling noise {o["inter_over_noise"]:.2f}; R2 of quarter effect on ln sigma_m {r2:.2f}')
-    P(f'     identity: eta_s {eta_s:.2f} [{o["eta_s_ci"][0]:.2f},{o["eta_s_ci"][1]:.2f}], eta_D {eta_D:.2f} [{o["eta_D_ci"][0]:.2f},{o["eta_D_ci"][1]:.2f}] -> 2(eta_s-eta_D) {k2_pred:.3f} (pair-level {o["kappa2"]:.3f}; on mean rho {k2_mean:.3f}) | dln N_eff/dln sigma_m {e_nef:.2f} (implied by kappa2: exact {o["elasticity_neff_implied"]:.2f}, equicorrelation {o["elasticity_neff_implied_equicorr"]:.2f}), mean rho {o["mean_rho"]:.2f}')
+    P(f'     identity: eta_s {eta_s:.2f} [{o["eta_s_ci"][0]:.2f},{o["eta_s_ci"][1]:.2f}], eta_D {eta_D:.2f} [{o["eta_D_ci"][0]:.2f},{o["eta_D_ci"][1]:.2f}] -> 2(eta_s-eta_D) {k2_pred:.3f} (pair-level {o["kappa2"]:.3f}; on mean rho {k2_mean:.3f}) | dln N_eff/dln sigma_m {e_nef:.2f} (implied by kappa2: exact {o["elasticity_neff_implied"]:.2f}, equicorrelation {o["elasticity_neff_implied_equicorr"]:.2f}; measured minus exact {o["neff_gap"]:+.2f} [{o["neff_gap_ci"][0]:+.2f},{o["neff_gap_ci"][1]:+.2f}]), mean rho {o["mean_rho"]:.2f}')
 results.put('e20_contraction_law', out)

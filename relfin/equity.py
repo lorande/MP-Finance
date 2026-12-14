@@ -85,3 +85,10 @@ def rmse(C, P):
 
 def n_eff(C):
     l = np.linalg.eigvalsh(C); return float(l.sum() ** 2 / (l ** 2).sum())
+
+def nearest_corr(P, eps=1e-8):
+    """Clip negative eigenvalues and rescale to unit diagonal (returns P unchanged if already valid)."""
+    w, V = np.linalg.eigh((P + P.T) / 2)
+    if w[0] >= -1e-12:
+        return P
+    M = (V * np.maximum(w, eps)) @ V.T; d = np.sqrt(np.diag(M)); M = M / np.outer(d, d); np.fill_diagonal(M, 1); return M
