@@ -1,2 +1,4 @@
 data/raw/
 __pycache__/
+papers/*/fig*.pdf
+papers/*/fig*.png

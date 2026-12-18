@@ -6,6 +6,7 @@ With a different vintage the checksums will not match; set `RELFIN_SKIP_CHECKSUM
 
 ## Canonical format
 
+- Cboe VIX: `VIX_History.csv` exactly as downloaded (columns DATE, OPEN, HIGH, LOW, CLOSE).
 - French Data Library files: the original zip files, unchanged (value-weighted daily returns are the first table).
 - Curves: CSV, first column `date` (ISO), one column per tenor in years; percent (BR, US, UK) or basis points (CA, CL, CO), as in the table.
 - Policy rates: CSV `date,rate` with one row per change (percent).
@@ -33,6 +34,7 @@ With a different vintage the checksums will not match; set `RELFIN_SKIP_CHECKSUM
 | `cl/bcch_tpm.csv`, `cl/bcch_eee_tpm_monthly.csv` | BCCh: TPM and Encuesta de Expectativas Económicas | as above |
 | `co/banrep_weekly.csv` (bp), `co/banrep_policy_rate.csv` | Banco de la República: IBR and TES zero-coupon | free reproduction with source and date; commercial use needs authorization |
 | `french/*.zip` (as downloaded: `F-F_Research_Data_Factors_daily_CSV.zip`, `5_`, `12_`, `17_`, `30_`, `49_Industry_Portfolios_daily_CSV.zip`) | Kenneth R. French Data Library (built from CRSP; vintage "202610 CRSP database", daily data 1926-07-01 to 2026-10-30) | no explicit licence on the site; the returns are derived from CRSP. Not redistributed here: download the zip files yourself from the Data Library. |
+| `cboe/VIX_History.csv` (as downloaded; daily 1990-01-02 to 2026-12-04) | Cboe Global Markets, VIX historical data | Cboe data are subject to Cboe's terms of use. Not redistributed here: download the file yourself from Cboe. Used only by Paper 5. |
 
 ## Rebuilding the files
 
