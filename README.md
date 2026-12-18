@@ -26,7 +26,8 @@ python run_all.py          # runs experiments/e*.py, writes results/results.json
 
 ## Licence
 
-To be defined by the author before publication. Until then: all rights reserved.
+Copyright © 2026 Marcelo Lorande. All rights reserved. No reuse or adaptation without permission.
+The code is published so that the results of the papers can be checked and reproduced.
 
 ## Disclaimer
 
