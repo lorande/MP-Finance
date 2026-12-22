@@ -28,10 +28,10 @@ With a different vintage the checksums will not match; set `RELFIN_SKIP_CHECKSUM
 | `us/fed_target_changes.csv` | Federal Reserve (target / target-range midpoint) | as above |
 | `us/spf_tbill3_median.csv` | Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters (TBILL median) | "All rights reserved" on the site; download it yourself. |
 | `uk/boe_glc_nominal_spot_daily.csv` (percent) | Bank of England nominal government liability curve | Open Government Licence (attribution); included in `data/pack/` |
-| `uk/bank_rate_changes.csv` | Bank of England | OGL |
+| `uk/bank_rate_changes.csv` | Bank of England | OGL; included in `data/pack/` |
 | `uk/boe_market_participants_survey.txt` | Bank of England Market Participants Survey (median Bank Rate path) | website content; non-commercial reuse generally permitted; download it yourself |
-| `ca/boc_zero_weekly.csv` (bp) | Bank of Canada zero-coupon yield curves | free use with attribution; a paid product must tell buyers the data are free from the Bank |
-| `ca/boc_policy_rate.csv` | Bank of Canada (Valet) | as above |
+| `ca/boc_zero_weekly.csv` (bp) | Bank of Canada zero-coupon yield curves | free use with attribution; a paid product must tell buyers the data are free from the Bank; included in `data/pack/` |
+| `ca/boc_policy_rate.csv` | Bank of Canada (Valet): prime rate minus 2.25 pp before 21 Apr 2009, target after | as above; included in `data/pack/` |
 | `ca/boc_market_participants_survey.txt` | Bank of Canada Market Participants Survey | as above |
 | `cl/bcch_spc_weekly.csv` (bp) | Banco Central de Chile BDE: swap promedio cámara | personal or internal use only; distribution needs authorization. Download it yourself. |
 | `cl/bcch_tpm.csv`, `cl/bcch_eee_tpm_monthly.csv` | BCCh: TPM and Encuesta de Expectativas Económicas | as above |

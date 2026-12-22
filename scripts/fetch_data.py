@@ -145,11 +145,22 @@ def uk():
 
 # ---------------------------------------------------------------- Canada (free with attribution)
 def ca():
-    j = json.loads(get('https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=1990-01-01'))
-    s = [(o['d'], float(o['V39079']['v'])) for o in j['observations'] if o.get('V39079')]
+    """Zero-coupon curves (decimals, 0.25-30y) sampled on Wednesdays, in bp; policy rate: prime rate minus 2.25 pp
+    before 21 Apr 2009 (the prime moved one-for-one with the target) and the target for the overnight rate after."""
+    t = get('https://www.bankofcanada.ca/stats/results/csv?lookupPage=lookup_yield_curve.php&startRange=1986-01-01&searchRange=all')
+    rows = [[c.strip() for c in l.split(',')] for l in t.strip().split('\n')]
+    H = rows[0]; want = ['ZC025YR', 'ZC050YR', 'ZC100YR', 'ZC200YR', 'ZC300YR', 'ZC500YR', 'ZC700YR', 'ZC1000YR', 'ZC2000YR', 'ZC3000YR']
+    ix = [H.index(w) for w in want]; out = []
+    for r in rows[1:]:
+        d = dt.date.fromisoformat(r[0])
+        if d.year < 2004 or d.weekday() != 2: continue
+        out.append([r[0]] + ['' if r[i] in ('na', '') else f'{float(r[i]) * 1e4:.1f}' for i in ix])
+    write_csv('ca/boc_zero_weekly.csv', ['date', '0.25', '0.5', '1', '2', '3', '5', '7', '10', '20', '30'], out)
+    pr = json.loads(get('https://www.bankofcanada.ca/valet/observations/V80691311/json?start_date=1985-01-01'))['observations']
+    tg = json.loads(get('https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2009-01-01'))['observations']
+    s = [(o['d'], float(o['V80691311']['v']) - 2.25) for o in pr if o.get('V80691311') and o['d'] < '2009-04-21']
+    s += [(o['d'], float(o['V39079']['v'])) for o in tg if o.get('V39079')]
     write_csv('ca/boc_policy_rate.csv', ['date', 'rate'], [(d, f'{v:g}') for d, v in changes(s)])
-    print('manual: ca/boc_zero_weekly.csv from https://www.bankofcanada.ca/rates/interest-rates/bond-yield-curves/ '
-          '(zero-coupon curves, Wednesdays, tenors 0.25..30 in bp)')
 
 # ---------------------------------------------------------------- equities and VIX
 FRENCH = 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/'
@@ -168,7 +179,7 @@ Files to obtain yourself (login, licence or no stable endpoint):
   br/di_zero_daily.csv          B3 PRE curve and DI1 settlements (B3 licence); then: fetch_data.py --b3 PRE.csv DI1.parquet
   br/focus_expected_avg_cdi_2003_2017.csv   derived from br/focus_selic_annual_medians.csv (see relfin/premium.py)
   uk/boe_market_participants_survey.txt     BoE Market Participants Survey, median Bank Rate path by meeting
-  ca/boc_zero_weekly.csv, ca/boc_market_participants_survey.txt   Bank of Canada website
+  ca/boc_market_participants_survey.txt   Bank of Canada website
   cl/*.csv                      Banco Central de Chile BDE (registered API user; personal or internal use)
   co/*.csv                      Banco de la Republica (IBR, TES zero-coupon, policy rate)
 """
