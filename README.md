@@ -3,9 +3,11 @@
 Code that regenerates the results of the companion papers (bridge between maturities, forward volatilities, contraction of equity correlations, survey-based term premium, time-reversal tests on equity returns). The complete battery of the book is distributed separately.
 
 ```
-pip install numpy scipy sympy
-# put the raw files in data/raw/ (see data/README.md), then
-python run_all.py          # runs experiments/e*.py, writes results/results.json and results/tables.md
+pip install numpy scipy sympy openpyxl
+python scripts/fetch_data.py   # downloads the public series into data/raw/ (see data/README.md)
+cp -r data/pack/br data/pack/uk data/raw/   # redistributable series shipped with the repository
+# obtain the remaining files under their publishers' terms (listed by fetch_data.py), then
+RELFIN_SKIP_CHECKSUMS=1 python run_all.py          # runs experiments/e*.py, writes results/results.json and results/tables.md
 ```
 
 ## Layout
@@ -13,6 +15,8 @@ python run_all.py          # runs experiments/e*.py, writes results/results.json
 - `relfin/` — library: `clock` (telegraph clock A(T), ζ), `policy` (τ_c), `bridge` (sech^Δ kernel), `hjm`, `premium`, `stringmodel`, `equity` (French Data Library industry portfolios; contraction of correlation distances), `data`, `results`.
 - `experiments/` — one script per result (E01–E04, E09–E23); each writes its block of `results/results.json`.
 - `results/tables.md` — all tables, generated.
+- `data/pack/` — series whose licences allow redistribution (BCB under ODbL, Bank of England under OGL, SPY five-minute prices from IEX under CC BY 4.0), with sources and attribution.
+- `scripts/fetch_data.py` — downloads the other public series from their publishers and writes the canonical files.
 - `papers/paperN/figures.py` — rebuild each paper's figures from `results/results.json`.
 - `papers/paper5/` — self-contained scripts for Paper 5 (`run.py` runs them in order and rewrites the JSON files in that folder; `pip install pandas matplotlib` as well).
 
