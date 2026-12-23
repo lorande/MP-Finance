@@ -5,8 +5,8 @@ experiments that use them run without a download. Everything else is fetched fro
 `scripts/fetch_data.py` or obtained by you under the publisher's terms (see `data/README.md`).
 To use the pack, copy its folders into `data/raw/`:
 
-    cp -r data/pack/br data/pack/uk data/pack/ca data/raw/        # Linux / macOS
-    xcopy /E /I data\pack\br data\raw\br & xcopy /E /I data\pack\uk data\raw\uk & xcopy /E /I data\pack\ca data\raw\ca   # Windows
+    cp -r data/pack/br data/pack/uk data/pack/ca data/pack/cl data/raw/        # Linux / macOS
+    xcopy /E /I data\pack\br data\raw\br & xcopy /E /I data\pack\uk data\raw\uk & xcopy /E /I data\pack\ca data\raw\ca & xcopy /E /I data\pack\cl data\raw\cl   # Windows
 
 `checksums.json` in this folder lists the SHA-256 of each file in the pack. Only `br/copom_meetings.csv` is
 identical to the frozen research vintage of 12 Dec 2026 (`data/checksums.json`); the others were rebuilt from the
@@ -21,6 +21,8 @@ sources on 22 Dec 2026 and differ in format or in the latest observations, so ru
 | `uk/bank_rate_changes.csv` | Bank Rate, one row per change (percent), 1982–2026 | Bank of England, Official Bank Rate history | Open Government Licence v3.0. Source: Bank of England. |
 | `ca/boc_zero_weekly.csv` | Canadian zero-coupon curve on Wednesdays, 0.25–30 years (bp), 2004–2026 | Bank of Canada, yield curves for zero-coupon bonds | Free of charge, with attribution: Source: Bank of Canada. These data are available free of charge from the Bank of Canada. |
 | `ca/boc_policy_rate.csv` | Policy rate, one row per change (percent): prime rate minus 2.25 points before 21 Apr 2009, target for the overnight rate after | Bank of Canada (Valet series V80691311 and V39079) | As above. |
+| `cl/bcch_spc_weekly.csv` | Chilean camara swap rates in pesos (SPC), Wednesdays, 90 days to 10 years (bp), 2005–2026 | Banco Central de Chile, Base de Datos Estadísticos (series F022.SPC.TIN.*) | Free reproduction and adaptation, citing the source: property of the Banco Central de Chile. Adaptation (Wednesday sampling, conversion to bp) by the author. |
+| `cl/bcch_tpm.csv` | Monetary policy rate (TPM), one row per change (percent), 1997–2026 | Banco Central de Chile, BDE (F022.TPM.TIN.D001.NO.Z.D) | As above. Before August 2001 the TPM was set in real terms. |
 | `us_equity/SPY_5min_IEX.csv` | SPY, last trade price in each five-minute interval of the regular session, New York time, Mar 2022–Nov 2026 | Trades on IEX, from the HF Data Library (Ahmed Elkassabgi), dataset `DDZI43/tradelab-data` on Hugging Face | CC BY 4.0. Attribution: Ahmed Elkassabgi, HF Data Library. Not adjusted for dividends. |
 
 The databases in `br/` are distributed under the ODbL; anyone who redistributes an adapted version must keep it

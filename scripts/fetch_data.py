@@ -180,7 +180,7 @@ Files to obtain yourself (login, licence or no stable endpoint):
   br/focus_expected_avg_cdi_2003_2017.csv   derived from br/focus_selic_annual_medians.csv (see relfin/premium.py)
   uk/boe_market_participants_survey.txt     BoE Market Participants Survey, median Bank Rate path by meeting
   ca/boc_market_participants_survey.txt   Bank of Canada website
-  cl/*.csv                      Banco Central de Chile BDE (registered API user; personal or internal use)
+  cl/bcch_eee_tpm_monthly.csv   Banco Central de Chile BDE (the SPC and TPM files are in data/pack/cl)
   co/*.csv                      Banco de la Republica (IBR, TES zero-coupon, policy rate)
 """
 

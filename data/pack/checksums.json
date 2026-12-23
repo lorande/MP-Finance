@@ -4,6 +4,8 @@
  "br/selic_target_changes.csv": "585f65393bcb33d8a55cd51a3bc4516af0e55492e878b0c06919406db1825b8d",
  "ca/boc_policy_rate.csv": "0c7f3b5635ad5914d39edd00e2b6696fe7aac2fffc64e340fed528fc6a4c99e2",
  "ca/boc_zero_weekly.csv": "a0dbba658d6c0298c4ebfac06081ec2d4365756312bbf2249dc47c75a0746286",
+ "cl/bcch_spc_weekly.csv": "056ebb32b927c6f1cbba11a49df980a0051f1543bc5bbd66d2354b64335d9dcb",
+ "cl/bcch_tpm.csv": "c7776895553e49be7e32e28b95091344cee5505f91a2ac0091be94f4b0237516",
  "uk/bank_rate_changes.csv": "1a866a517fa05a71cb7a29fe653949cd28cec175ec544f20b37f45026e1324cf",
  "uk/boe_glc_nominal_spot_daily.csv": "4f5ee8a86d94ea2862e5f17b8d017fa2d808a2dd9c1ad5dc1edfb091ca735c6c",
  "us_equity/SPY_5min_IEX.csv": "a6f5e1c3c1f0d5795cee8ddd7bcb5342fb1de6ec4c0c6a6b04628e6851239725"

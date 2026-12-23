@@ -33,8 +33,8 @@ With a different vintage the checksums will not match; set `RELFIN_SKIP_CHECKSUM
 | `ca/boc_zero_weekly.csv` (bp) | Bank of Canada zero-coupon yield curves | free use with attribution; a paid product must tell buyers the data are free from the Bank; included in `data/pack/` |
 | `ca/boc_policy_rate.csv` | Bank of Canada (Valet): prime rate minus 2.25 pp before 21 Apr 2009, target after | as above; included in `data/pack/` |
 | `ca/boc_market_participants_survey.txt` | Bank of Canada Market Participants Survey | as above |
-| `cl/bcch_spc_weekly.csv` (bp) | Banco Central de Chile BDE: swap promedio cámara | personal or internal use only; distribution needs authorization. Download it yourself. |
-| `cl/bcch_tpm.csv`, `cl/bcch_eee_tpm_monthly.csv` | BCCh: TPM and Encuesta de Expectativas Económicas | as above |
+| `cl/bcch_spc_weekly.csv` (bp) | Banco Central de Chile BDE: swap promedio cámara | free reproduction and adaptation citing the Banco Central de Chile; included in `data/pack/` |
+| `cl/bcch_tpm.csv`, `cl/bcch_eee_tpm_monthly.csv` | BCCh: TPM and Encuesta de Expectativas Económicas | as above; the TPM is included in `data/pack/` |
 | `co/banrep_weekly.csv` (bp), `co/banrep_policy_rate.csv` | Banco de la República: IBR and TES zero-coupon | free reproduction with source and date; commercial use needs authorization |
 | `french/*.zip` (as downloaded: `F-F_Research_Data_Factors_daily_CSV.zip`, `5_`, `12_`, `17_`, `30_`, `49_Industry_Portfolios_daily_CSV.zip`) | Kenneth R. French Data Library (built from CRSP; vintage "202610 CRSP database", daily data 1926-07-01 to 2026-10-30) | no explicit licence on the site; the returns are derived from CRSP. Not redistributed here: download the zip files yourself from the Data Library. |
 | `cboe/VIX_History.csv` (as downloaded; daily 1990-01-02 to 2026-12-04) | Cboe Global Markets, VIX historical data | Cboe data are subject to Cboe's terms of use. Not redistributed here: download the file yourself from Cboe. Used only by Paper 5. |
